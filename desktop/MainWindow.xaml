@@ -1,0 +1,173 @@
+<Window x:Class="QrOkuyucu.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="QR Okuyucu" Width="480" Height="720" MinWidth="400" MinHeight="520"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Text}"
+        FontFamily="Segoe UI" FontSize="13" AllowDrop="True"
+        Icon="pack://application:,,,/Assets/app.ico"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />   <!-- başlık -->
+            <RowDefinition Height="Auto" />   <!-- eylemler -->
+            <RowDefinition Height="Auto" />   <!-- durum -->
+            <RowDefinition Height="Auto" />   <!-- sonuç -->
+            <RowDefinition Height="*" />      <!-- geçmiş -->
+            <RowDefinition Height="Auto" />   <!-- ayarlar -->
+        </Grid.RowDefinitions>
+
+        <!-- Başlık -->
+        <StackPanel Orientation="Horizontal" Margin="4,0,0,12">
+            <Image Source="pack://application:,,,/Assets/icon256.png" Width="34" Height="34" />
+            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                <TextBlock Text="QR Okuyucu" FontSize="17" FontWeight="Bold" />
+                <TextBlock Text="Ekrandaki QR kodu telefonsuz oku" Foreground="{StaticResource Muted}" FontSize="12" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Eylemler -->
+        <UniformGrid Grid.Row="1" Columns="2">
+            <Button x:Name="BtnRegion" Style="{StaticResource PrimaryAction}" Click="OnRegion">
+                <StackPanel>
+                    <TextBlock Text="Alan seç" FontWeight="SemiBold" FontSize="14" />
+                    <TextBlock x:Name="RegionKeyText" Text="Win+Shift+Q" Opacity="0.8" FontFamily="Consolas" FontSize="11" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="BtnFull" Style="{StaticResource ActionButton}" Click="OnFull">
+                <StackPanel>
+                    <TextBlock Text="Tüm ekranı tara" FontWeight="SemiBold" FontSize="14" />
+                    <TextBlock x:Name="FullKeyText" Text="Win+Shift+A" Foreground="{StaticResource Muted}" FontFamily="Consolas" FontSize="11" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="BtnClipboard" Style="{StaticResource ActionButton}" Click="OnClipboard">
+                <StackPanel>
+                    <TextBlock Text="Panodan oku" FontWeight="SemiBold" FontSize="14" />
+                    <TextBlock Text="Ctrl+V" Foreground="{StaticResource Muted}" FontFamily="Consolas" FontSize="11" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="BtnFile" Style="{StaticResource ActionButton}" Click="OnFile">
+                <StackPanel>
+                    <TextBlock Text="Resim dosyası aç" FontWeight="SemiBold" FontSize="14" />
+                    <TextBlock Text="veya buraya sürükle" Foreground="{StaticResource Muted}" FontSize="11" />
+                </StackPanel>
+            </Button>
+        </UniformGrid>
+
+        <!-- Durum satırı -->
+        <TextBlock x:Name="Status" Grid.Row="2" Margin="6,8,6,0" TextWrapping="Wrap"
+                   Foreground="{StaticResource AccentText}" Visibility="Collapsed" />
+
+        <!-- Sonuçlar -->
+        <Border Grid.Row="3" Margin="4,10,4,0" BorderBrush="{StaticResource Line}" BorderThickness="1"
+                CornerRadius="10" x:Name="ResultPanel" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock x:Name="ResultTitle" Margin="12,10,12,4" FontWeight="SemiBold" />
+                <TextBlock x:Name="EmptyText" Margin="12,0,12,12" TextWrapping="Wrap" Foreground="{StaticResource Muted}"
+                           Visibility="Collapsed"
+                           Text="Görüntüde okunabilir bir QR kod bulunamadı. QR'ın etrafına daha sıkı bir kutu çizin ya da görüntüyü büyütüp tekrar deneyin." />
+                <ScrollViewer MaxHeight="280" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="Results">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="12,10">
+                                    <StackPanel>
+                                        <Border Style="{StaticResource Chip}" Margin="0,0,0,6">
+                                            <TextBlock Text="{Binding ChipText}" Foreground="{StaticResource AccentText}"
+                                                       FontSize="11" FontWeight="SemiBold" />
+                                        </Border>
+
+                                        <TextBox Text="{Binding Text, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
+                                                 Background="Transparent" BorderThickness="0" Foreground="#F8FAFC"
+                                                 FontFamily="Consolas" FontSize="12" MaxHeight="120"
+                                                 VerticalScrollBarVisibility="Auto"
+                                                 Visibility="{Binding ShowText, Converter={StaticResource BoolToVis}}" />
+
+                                        <ItemsControl ItemsSource="{Binding Fields}"
+                                                      Visibility="{Binding HasFields, Converter={StaticResource BoolToVis}}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,1">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="80" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{Binding Name}" Foreground="{StaticResource Muted}" />
+                                                        <TextBox Grid.Column="1" Text="{Binding Value, Mode=OneWay}" IsReadOnly="True"
+                                                                 TextWrapping="Wrap" Background="Transparent" BorderThickness="0"
+                                                                 Foreground="#F8FAFC" FontWeight="SemiBold" Padding="0" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                            <Button Content="Aç" Style="{StaticResource SmallPrimary}" Tag="{Binding OpenUrl}"
+                                                    Click="OnOpen" Visibility="{Binding HasOpen, Converter={StaticResource BoolToVis}}" />
+                                            <Button Content="Şifreyi kopyala" Style="{StaticResource SmallButton}" Tag="{Binding WifiPassword}"
+                                                    Click="OnCopy" Visibility="{Binding HasWifiPassword, Converter={StaticResource BoolToVis}}" />
+                                            <Button Content="Kopyala" Style="{StaticResource SmallButton}" Tag="{Binding Text}" Click="OnCopy" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </StackPanel>
+        </Border>
+
+        <!-- Geçmiş -->
+        <DockPanel Grid.Row="4" Margin="4,14,4,0">
+            <DockPanel DockPanel.Dock="Top" Margin="2,0,2,6">
+                <Button DockPanel.Dock="Right" Content="Temizle" Style="{StaticResource LinkButton}" Click="OnClearHistory" FontSize="12" />
+                <TextBlock Text="GEÇMİŞ" Foreground="{StaticResource Muted}" FontSize="11" FontWeight="Bold" />
+            </DockPanel>
+            <Grid>
+                <TextBlock x:Name="HistoryEmpty" Text="Henüz okunan QR yok." Foreground="#64748B" Margin="2,4" />
+                <ListBox x:Name="History" Background="Transparent" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         SelectionChanged="OnHistorySelected">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Cursor" Value="Hand" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="B" Background="Transparent" CornerRadius="8" Padding="8,6">
+                                            <ContentPresenter />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="B" Property="Background" Value="{StaticResource Panel}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ToolTip="{Binding Text}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="72" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Label}" Foreground="{StaticResource AccentText}" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="{Binding Text}" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Text}" />
+                                <TextBlock Grid.Column="2" Text="{Binding At, StringFormat='dd.MM HH:mm'}" Foreground="#64748B" FontSize="11" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </DockPanel>
+
+        <!-- Ayarlar -->
+        <WrapPanel Grid.Row="5" Margin="6,10,6,0">
+            <CheckBox x:Name="ChkAutoCopy" Content="Tek sonucu otomatik kopyala" Click="OnSettingChanged" />
+            <CheckBox x:Name="ChkStartup" Content="Windows ile başlat" Click="OnSettingChanged" />
+        </WrapPanel>
+    </Grid>
+</Window>

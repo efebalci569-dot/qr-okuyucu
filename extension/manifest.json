@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "QR Okuyucu",
+  "version": "0.1.0",
+  "description": "Ekrandaki QR kodlarını telefon gerekmeden okur: resme sağ tık, sayfayı tara veya alan seç.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "contextMenus", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "QR Okuyucu",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "commands": {
+    "select-region": {
+      "suggested_key": { "default": "Alt+Shift+Q" },
+      "description": "Alan seçerek QR oku"
+    },
+    "scan-page": {
+      "suggested_key": { "default": "Alt+Shift+A" },
+      "description": "Görünen sayfadaki tüm QR'ları tara"
+    }
+  }
+}

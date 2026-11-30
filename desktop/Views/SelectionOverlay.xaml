@@ -1,0 +1,25 @@
+<Window x:Class="QrOkuyucu.Views.SelectionOverlay"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="QR Okuyucu - Alan seç"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
+        WindowStartupLocation="Manual" Background="Black" Cursor="Cross"
+        UseLayoutRounding="True">
+    <Grid>
+        <Image x:Name="Shot" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+        <Canvas x:Name="Layer" Background="Transparent">
+            <Path x:Name="Dim" Fill="#99060A12" IsHitTestVisible="False" />
+            <Rectangle x:Name="SelRect" Stroke="#2DD4BF" StrokeThickness="2" Visibility="Collapsed"
+                       IsHitTestVisible="False" RadiusX="3" RadiusY="3" />
+            <Border x:Name="SizeTag" Background="#E60B1220" CornerRadius="4" Padding="6,2"
+                    Visibility="Collapsed" IsHitTestVisible="False">
+                <TextBlock x:Name="SizeText" Foreground="#5EEAD4" FontFamily="Consolas" FontSize="11" />
+            </Border>
+            <Border x:Name="Hint" Background="#F00B1220" CornerRadius="14" Padding="12,6"
+                    IsHitTestVisible="False">
+                <TextBlock Foreground="#E2E8F0" FontSize="13" FontWeight="SemiBold"
+                           Text="QR'ın etrafına kutu çizin  ·  tıklayın = tüm ekran  ·  Esc = iptal" />
+            </Border>
+        </Canvas>
+    </Grid>
+</Window>
