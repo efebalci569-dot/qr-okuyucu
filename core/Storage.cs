@@ -1,8 +1,6 @@
-using System.IO;
 using System.Text.Json;
-using Microsoft.Win32;
 
-namespace QrOkuyucu.Services;
+namespace QrOkuyucu.Core;
 
 public sealed class HistoryEntry
 {
@@ -15,17 +13,17 @@ public sealed class HistoryEntry
 public sealed class Settings
 {
     public bool AutoCopy { get; set; } = true;
-    public bool StartWithWindows { get; set; }
+    public bool StartWithOs { get; set; }
 }
 
-/// <summary>%AppData%\QROkuyucu altında geçmiş ve ayarlar.</summary>
+/// <summary>Geçmiş ve ayarlar. Windows: %AppData%\QROkuyucu · Linux: ~/.config/QROkuyucu</summary>
 public static class Storage
 {
     private const int HistoryMax = 100;
-    private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string RunName = "QROkuyucu";
 
-    private static readonly string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "QROkuyucu");
+    public static readonly string Dir = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create), "QROkuyucu");
+
     private static readonly string HistoryPath = Path.Combine(Dir, "history.json");
     private static readonly string SettingsPath = Path.Combine(Dir, "settings.json");
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
@@ -49,17 +47,18 @@ public static class Storage
 
     public static Settings LoadSettings() => Load<Settings>(SettingsPath) ?? new Settings();
 
-    public static void SaveSettings(Settings s)
+    public static void SaveSettings(Settings s) => Save(SettingsPath, s);
+
+    /// <summary>"şimdi", "5 dk önce", "dün 14:20", "12 Kas"</summary>
+    public static string RelativeTime(DateTime at)
     {
-        Save(SettingsPath, s);
-        try
-        {
-            using var key = Registry.CurrentUser.OpenSubKey(RunKey, writable: true);
-            if (key is null) return;
-            if (s.StartWithWindows) key.SetValue(RunName, $"\"{Environment.ProcessPath}\" --tray");
-            else key.DeleteValue(RunName, throwOnMissingValue: false);
-        }
-        catch { /* kayıt defteri erişimi yoksa sessizce geç */ }
+        var d = DateTime.Now - at;
+        if (d.TotalSeconds < 60) return "şimdi";
+        if (d.TotalMinutes < 60) return $"{(int)d.TotalMinutes} dk önce";
+        if (at.Date == DateTime.Today) return $"bugün {at:HH:mm}";
+        if (at.Date == DateTime.Today.AddDays(-1)) return $"dün {at:HH:mm}";
+        string[] months = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+        return $"{at.Day} {months[at.Month - 1]}";
     }
 
     private static T? Load<T>(string path)

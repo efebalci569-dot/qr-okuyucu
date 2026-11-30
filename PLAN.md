@@ -7,12 +7,14 @@
 
 | Parça | Ne zaman kullanılır | Teknoloji |
 |---|---|---|
-| **Masaüstü uygulaması** | Ekranın *herhangi bir yerindeki* QR (her uygulama, her monitör) | WPF / .NET 10 + ZXing.Net |
+| **Windows uygulaması** | Ekranın *herhangi bir yerindeki* QR (her uygulama, her monitör) | WPF / .NET 10 |
+| **Linux uygulaması** | Aynısı; ekranı masaüstünün aracıyla yakalar | Avalonia / .NET 10 |
+| **Ortak çekirdek** | İkisinin de kullandığı çözümleyici, ayrıştırıcı, geçmiş | `core/` + ZXing.Net |
 | **Tarayıcı eklentisi** | Tarayıcıdaki QR (sayfa, resim, sağ tık) | Chrome/Edge Manifest V3 + jsQR |
 
 ---
 
-## 1. Masaüstü uygulaması (`desktop/`)
+## 1. Windows uygulaması (`windows/`, çekirdek `core/`)
 
 ### Kullanıcı akışı
 1. Uygulama açılır, sistem tepsisine (saatin yanı) yerleşir, arka planda bekler.
@@ -43,7 +45,20 @@ App (tepsi ikonu, tek örnek kilidi, kısayollar)
 
 ---
 
-## 2. Tarayıcı eklentisi (`extension/`)
+## 2. Linux uygulaması (`linux/`)
+
+Aynı arayüz ve çekirdek, Avalonia ile. Linux'a özgü farklar:
+- **Ekran yakalama:** Wayland uygulamaların ekranı okumasına izin vermez; masaüstüne uyan araç seçilir
+  (KDE → `spectacle`, GNOME → `gnome-screenshot`, Sway/Hyprland → `grim`+`slurp`, X11 → `maim`/`flameshot`/`scrot`).
+  Alan seçimini aracın kendi seçicisi yapar.
+- **Kısayol:** genel kısayolları masaüstü yönetir → kullanıcı `qr-okuyucu --select` komutunu bir tuşa bağlar.
+- **Tek örnek:** ikinci çalıştırma argümanlarını Unix soketiyle (`$XDG_RUNTIME_DIR/qr-okuyucu-*.sock`) çalışan pencereye iletir.
+- **Kurulum:** `install.sh` veya `qr-okuyucu --install` → `~/.local/bin`, `.desktop` dosyası (sağ tık eylemleri dahil) ve ikon.
+- **Pano:** `wl-paste` / `xclip`; resimler SkiaSharp ile açılır.
+
+---
+
+## 3. Tarayıcı eklentisi (`extension/`)
 
 ### Kullanıcı akışı
 - **Resme sağ tık → "Bu resimdeki QR'ı oku"**
@@ -73,8 +88,8 @@ popup/             Araç çubuğu penceresi
 
 ---
 
-## 3. Yol haritası
-- [x] v0.1 — İkisinin de çekirdek özellikleri (bu sürüm)
-- [ ] v0.2 — Masaüstü: QR **oluşturma** (metin/Wi-Fi → QR), sonuçtan Wi-Fi'ye tek tıkla bağlanma (`netsh`)
-- [ ] v0.3 — Eklenti: Firefox paketi; video karesinden okuma kısayolu
-- [ ] v0.4 — Kurulum paketi (tek .exe, self-contained) + Chrome Web Store / Edge Add-ons yayını
+## 4. Yol haritası
+- [x] v0.1 — Windows uygulaması + eklentinin çekirdek özellikleri
+- [x] v0.2 — Modern arayüz, Linux sürümü, ortak çekirdek, GitHub sürümünden tek dosya indirme (bu sürüm)
+- [ ] v0.3 — QR **oluşturma** (metin/Wi-Fi → QR), sonuçtan Wi-Fi'ye tek tıkla bağlanma
+- [ ] v0.4 — Eklenti: Firefox paketi, Chrome Web Store / Edge Add-ons yayını; video karesinden okuma

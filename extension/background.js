@@ -145,7 +145,7 @@ async function deliver(tab, rawResults, source, errorText) {
   await chrome.storage.local.set({ lastScan: { results, source, at: Date.now(), error: errorText || null } });
 
   try {
-    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content/toast.js'] });
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['lib/icons.js', 'content/toast.js'] });
     await chrome.scripting.executeScript({
       target: { tabId: tab.id },
       args: [results, errorText || null],

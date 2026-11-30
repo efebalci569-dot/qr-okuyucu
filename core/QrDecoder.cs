@@ -1,7 +1,7 @@
 using ZXing;
 using ZXing.Common;
 
-namespace QrOkuyucu.Services;
+namespace QrOkuyucu.Core;
 
 public sealed record DecodedCode(string Text, string Format);
 
@@ -44,7 +44,7 @@ public static class QrDecoder
                 {
                     int w = Math.Min(tile, frame.Width - x), h = Math.Min(tile, frame.Height - y);
                     if (w >= 64 && h >= 64)
-                        Collect(reader, frame.Crop(new System.Windows.Int32Rect(x, y, w, h)), found);
+                        Collect(reader, frame.Crop(x, y, w, h), found);
                     if (x + tile >= frame.Width) break;
                 }
                 if (y + tile >= frame.Height) break;

@@ -1,0 +1,242 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="QrOkuyucu.Linux.App"
+             RequestedThemeVariant="Dark">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Fluent tema vurgu rengi (ToggleSwitch, seçim vb.) -->
+            <Color x:Key="SystemAccentColor">#14B8A6</Color>
+            <Color x:Key="SystemAccentColorLight1">#2DD4BF</Color>
+            <Color x:Key="SystemAccentColorDark1">#0F766E</Color>
+
+            <SolidColorBrush x:Key="Bg" Color="#080C17" />
+            <SolidColorBrush x:Key="Surface" Color="#0F1626" />
+            <SolidColorBrush x:Key="SurfaceHi" Color="#151E32" />
+            <SolidColorBrush x:Key="SurfaceHover" Color="#1A2540" />
+            <SolidColorBrush x:Key="Line" Color="#1C2740" />
+            <SolidColorBrush x:Key="LineSoft" Color="#141D31" />
+            <SolidColorBrush x:Key="Text" Color="#E8EEF8" />
+            <SolidColorBrush x:Key="TextStrong" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="Muted" Color="#8A97AE" />
+            <SolidColorBrush x:Key="Faint" Color="#5A6780" />
+            <SolidColorBrush x:Key="Accent" Color="#2DD4BF" />
+            <SolidColorBrush x:Key="AccentText" Color="#5EEAD4" />
+
+            <LinearGradientBrush x:Key="AccentGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#14B8A6" Offset="0" />
+                <GradientStop Color="#0891B2" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="AccentGradientHover" StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#2DD4BF" Offset="0" />
+                <GradientStop Color="#06B6D4" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeroBorder" StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#552DD4BF" Offset="0" />
+                <GradientStop Color="#1122D3EE" Offset="0.5" />
+                <GradientStop Color="#33818CF8" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeroFill" StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#16243A" Offset="0" />
+                <GradientStop Color="#0F1626" Offset="0.6" />
+                <GradientStop Color="#121A33" Offset="1" />
+            </LinearGradientBrush>
+
+            <!-- İkonlar (Windows sürümüyle aynı) -->
+            <StreamGeometry x:Key="Icon.scan">M3,8 V5 A2,2 0 0 1 5,3 H8 M16,3 H19 A2,2 0 0 1 21,5 V8 M21,16 V19 A2,2 0 0 1 19,21 H16 M8,21 H5 A2,2 0 0 1 3,19 V16 M7,12 H17</StreamGeometry>
+            <StreamGeometry x:Key="Icon.monitor">M4,4 H20 A1.5,1.5 0 0 1 21.5,5.5 V15 A1.5,1.5 0 0 1 20,16.5 H4 A1.5,1.5 0 0 1 2.5,15 V5.5 A1.5,1.5 0 0 1 4,4 Z M8,20.5 H16 M12,16.5 V20.5</StreamGeometry>
+            <StreamGeometry x:Key="Icon.clipboard">M9,4 H7 A2,2 0 0 0 5,6 V19 A2,2 0 0 0 7,21 H17 A2,2 0 0 0 19,19 V6 A2,2 0 0 0 17,4 H15 M10,2.5 H14 A1,1 0 0 1 15,3.5 V5 A1,1 0 0 1 14,6 H10 A1,1 0 0 1 9,5 V3.5 A1,1 0 0 1 10,2.5 Z</StreamGeometry>
+            <StreamGeometry x:Key="Icon.image">M5,3 H19 A2,2 0 0 1 21,5 V19 A2,2 0 0 1 19,21 H5 A2,2 0 0 1 3,19 V5 A2,2 0 0 1 5,3 Z M21,15 L16,10 L5,21 M9,7 A2,2 0 1 0 9,11 A2,2 0 1 0 9,7 Z</StreamGeometry>
+            <StreamGeometry x:Key="Icon.url">M10,13 A5,5 0 0 0 17.5,13.5 L20.5,10.5 A5,5 0 0 0 13.5,3.5 L11.8,5.2 M14,11 A5,5 0 0 0 6.5,10.5 L3.5,13.5 A5,5 0 0 0 10.5,20.5 L12.2,18.8</StreamGeometry>
+            <StreamGeometry x:Key="Icon.wifi">M5,12.5 A10,10 0 0 1 19,12.5 M1.5,9 A15,15 0 0 1 22.5,9 M8.5,16 A5,5 0 0 1 15.5,16 M12,20 L12.01,20</StreamGeometry>
+            <StreamGeometry x:Key="Icon.email">M4,4 H20 A2,2 0 0 1 22,6 V18 A2,2 0 0 1 20,20 H4 A2,2 0 0 1 2,18 V6 A2,2 0 0 1 4,4 Z M22,6 L12,13 L2,6</StreamGeometry>
+            <StreamGeometry x:Key="Icon.phone">M8,2 H16 A2,2 0 0 1 18,4 V20 A2,2 0 0 1 16,22 H8 A2,2 0 0 1 6,20 V4 A2,2 0 0 1 8,2 Z M11,18 H13</StreamGeometry>
+            <StreamGeometry x:Key="Icon.sms">M21,15 A2,2 0 0 1 19,17 H7 L3,21 V5 A2,2 0 0 1 5,3 H19 A2,2 0 0 1 21,5 Z M8,9 H16 M8,13 H13</StreamGeometry>
+            <StreamGeometry x:Key="Icon.contact">M20,21 V19 A4,4 0 0 0 16,15 H8 A4,4 0 0 0 4,19 V21 M12,3 A4,4 0 1 0 12,11 A4,4 0 1 0 12,3 Z</StreamGeometry>
+            <StreamGeometry x:Key="Icon.geo">M12,22 C12,22 20,15.5 20,10 A8,8 0 0 0 4,10 C4,15.5 12,22 12,22 Z M12,7 A3,3 0 1 0 12,13 A3,3 0 1 0 12,7 Z</StreamGeometry>
+            <StreamGeometry x:Key="Icon.otp">M12,22 C12,22 20,18 20,12 V5 L12,2 L4,5 V12 C4,18 12,22 12,22 Z M9,12 L11,14 L15,10</StreamGeometry>
+            <StreamGeometry x:Key="Icon.text">M4,7 V4 H20 V7 M9,20 H15 M12,4 V20</StreamGeometry>
+            <StreamGeometry x:Key="Icon.copy">M10,9 H19 A2,2 0 0 1 21,11 V19 A2,2 0 0 1 19,21 H10 A2,2 0 0 1 8,19 V11 A2,2 0 0 1 10,9 Z M5,15 H4.5 A1.5,1.5 0 0 1 3,13.5 V4.5 A1.5,1.5 0 0 1 4.5,3 H13.5 A1.5,1.5 0 0 1 15,4.5 V5</StreamGeometry>
+            <StreamGeometry x:Key="Icon.open">M15,3 H21 V9 M10,14 L21,3 M18,13 V19 A2,2 0 0 1 16,21 H5 A2,2 0 0 1 3,19 V8 A2,2 0 0 1 5,6 H11</StreamGeometry>
+            <StreamGeometry x:Key="Icon.lock">M5,11 H19 A2,2 0 0 1 21,13 V20 A2,2 0 0 1 19,22 H5 A2,2 0 0 1 3,20 V13 A2,2 0 0 1 5,11 Z M7,11 V7 A5,5 0 0 1 17,7 V11</StreamGeometry>
+            <StreamGeometry x:Key="Icon.trash">M3,6 H21 M8,6 V4 A2,2 0 0 1 10,2 H14 A2,2 0 0 1 16,4 V6 M19,6 L18,20 A2,2 0 0 1 16,22 H8 A2,2 0 0 1 6,20 L5,6</StreamGeometry>
+            <StreamGeometry x:Key="Icon.check">M20,6 L9,17 L4,12</StreamGeometry>
+            <StreamGeometry x:Key="Icon.alert">M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 Z M12,8 V12 M12,16 L12.01,16</StreamGeometry>
+            <StreamGeometry x:Key="Icon.history">M3,12 A9,9 0 1 0 6,5.3 L3,8 M3,3 V8 H8 M12,7 V12 L15,14</StreamGeometry>
+            <StreamGeometry x:Key="Icon.keyboard">M4,6 H20 A2,2 0 0 1 22,8 V16 A2,2 0 0 1 20,18 H4 A2,2 0 0 1 2,16 V8 A2,2 0 0 1 4,6 Z M6,10 H6.01 M10,10 H10.01 M14,10 H14.01 M18,10 H18.01 M7,14 H17</StreamGeometry>
+            <StreamGeometry x:Key="Icon.plus">M12,5 V19 M5,12 H19</StreamGeometry>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="fonts:Inter#Inter, $Default" />
+        </Style>
+
+        <!-- Çizgi ikon -->
+        <Style Selector="Path.icon">
+            <Setter Property="Stroke" Value="{StaticResource Text}" />
+            <Setter Property="StrokeThickness" Value="1.8" />
+            <Setter Property="StrokeLineCap" Value="Round" />
+            <Setter Property="StrokeJoin" Value="Round" />
+            <Setter Property="Stretch" Value="Uniform" />
+            <Setter Property="Width" Value="18" />
+            <Setter Property="Height" Value="18" />
+        </Style>
+
+        <!-- Kahraman düğme -->
+        <Style Selector="Button.hero">
+            <Setter Property="Background" Value="{StaticResource AccentGradient}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="18,0" />
+            <Setter Property="Height" Value="46" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.hero:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource AccentGradientHover}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.hero:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource AccentGradient}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <!-- Kutucuk / kart düğmesi -->
+        <Style Selector="Button.tile">
+            <Setter Property="Background" Value="{StaticResource Surface}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,12" />
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.tile:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource SurfaceHover}" />
+            <Setter Property="BorderBrush" Value="#2A3A5C" />
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+        </Style>
+        <Style Selector="Button.tile:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource SurfaceHi}" />
+        </Style>
+        <Style Selector="Button.row">
+            <Setter Property="Background" Value="#0C1322" />
+            <Setter Property="BorderBrush" Value="{StaticResource LineSoft}" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+
+        <!-- Hap düğmeler -->
+        <Style Selector="Button.pill">
+            <Setter Property="Background" Value="{StaticResource SurfaceHi}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="11,6" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.pill:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource SurfaceHover}" />
+            <Setter Property="BorderBrush" Value="#2A3A5C" />
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+        </Style>
+        <Style Selector="Button.pill.primary">
+            <Setter Property="Background" Value="{StaticResource AccentGradient}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.pill.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource AccentGradientHover}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <Style Selector="Button.ghost">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="{StaticResource Muted}" />
+            <Setter Property="CornerRadius" Value="7" />
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#22F87171" />
+            <Setter Property="Foreground" Value="#FCA5A5" />
+        </Style>
+        <Style Selector="Button.iconbtn">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.iconbtn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#1AFFFFFF" />
+        </Style>
+
+        <!-- Kartlar -->
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="{StaticResource Surface}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="14" />
+        </Style>
+        <Style Selector="Border.result">
+            <Style.Animations>
+                <Animation Duration="0:0:0.32" Easing="CubicEaseOut" FillMode="Forward">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="TranslateTransform.Y" Value="10" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Border.keycap">
+            <Setter Property="Background" Value="#33FFFFFF" />
+            <Setter Property="BorderBrush" Value="#22000000" />
+            <Setter Property="BorderThickness" Value="0,0,0,2" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Padding" Value="7,2,7,1" />
+            <Setter Property="Margin" Value="0,0,4,0" />
+        </Style>
+
+        <Style Selector="TextBlock.section">
+            <Setter Property="Foreground" Value="{StaticResource Muted}" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="LetterSpacing" Value="0.6" />
+        </Style>
+
+        <!-- Seçilebilir salt okunur metin -->
+        <Style Selector="SelectableTextBlock">
+            <Setter Property="SelectionBrush" Value="#662DD4BF" />
+        </Style>
+
+        <!-- Tarama çizgisi animasyonu -->
+        <Style Selector="Panel#ScanLine">
+            <Style.Animations>
+                <Animation Duration="0:0:1.7" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+                    <KeyFrame Cue="0%"><Setter Property="Canvas.Top" Value="6" /></KeyFrame>
+                    <KeyFrame Cue="100%"><Setter Property="Canvas.Top" Value="80" /></KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+    </Application.Styles>
+</Application>

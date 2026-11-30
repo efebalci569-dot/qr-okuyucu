@@ -6,36 +6,83 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+
   <header>
-    <img src="../icons/icon32.png" alt="" width="22" height="22">
-    <h1>QR Okuyucu</h1>
+    <img src="../icons/icon48.png" alt="" width="26" height="26">
+    <div class="brand">
+      <h1>QR Okuyucu</h1>
+      <span>Telefonsuz QR okuma</span>
+    </div>
+    <button id="shortcuts" class="icon-btn" title="Klavye kısayollarını değiştir"></button>
   </header>
 
-  <div class="actions">
-    <button id="scanPage" class="primary">
-      <span>Sayfayı tara</span><kbd>Alt+Shift+A</kbd>
-    </button>
-    <button id="selectRegion">
-      <span>Alan seç</span><kbd>Alt+Shift+Q</kbd>
-    </button>
-  </div>
-
-  <label id="drop" class="drop" tabindex="0">
-    <input id="file" type="file" accept="image/*" hidden>
-    <strong>Resim yapıştır</strong> (Ctrl+V), sürükle-bırak veya <u>dosya seç</u>
-  </label>
-
-  <section id="result" hidden></section>
-
-  <section class="history">
-    <div class="history-head">
-      <h2>Geçmiş</h2>
-      <button id="clear" class="link">Temizle</button>
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Ekrandaki QR'ı oku</h2>
+      <p>Kutu çiz, sonucu anında al.</p>
+      <button id="selectRegion" class="hero-btn">
+        <span class="ico" data-icon="scan"></span>
+        <span>Alan seç</span>
+        <span class="keys" id="regionKeys"></span>
+      </button>
     </div>
-    <ul id="historyList"></ul>
-    <p id="historyEmpty" class="muted">Henüz okunan QR yok.</p>
+    <div class="scanner" aria-hidden="true">
+      <i class="f f1"></i><i class="f f2"></i><i class="f f3"></i>
+      <i class="d d1"></i><i class="d d2"></i><i class="d d3"></i>
+      <b class="corners"></b>
+      <span class="line"></span>
+    </div>
   </section>
 
+  <div class="tiles">
+    <button id="scanPage" class="tile">
+      <span class="tile-ico teal" data-icon="monitor"></span>
+      <strong>Sayfayı tara</strong>
+      <small id="pageKeys">Alt+Shift+A</small>
+    </button>
+    <label class="tile" id="fileTile" tabindex="0">
+      <input id="file" type="file" accept="image/*" hidden>
+      <span class="tile-ico pink" data-icon="image"></span>
+      <strong>Resimden</strong>
+      <small>Ctrl+V · sürükle-bırak</small>
+    </label>
+  </div>
+
+  <section id="resultSection" hidden>
+    <div class="section-head">
+      <h3 id="resultTitle">OKUNAN QR</h3>
+      <span class="badge" id="resultSource"></span>
+    </div>
+    <div id="result"></div>
+  </section>
+
+  <section class="history">
+    <div class="section-head">
+      <h3>SON OKUNANLAR <span class="count" id="historyCount">0</span></h3>
+      <button id="clear" class="ghost"><span data-icon="trash" data-size="12"></span>Temizle</button>
+    </div>
+    <ul id="historyList"></ul>
+    <div id="historyEmpty" class="empty">
+      <span data-icon="history" data-size="24"></span>
+      <p>Henüz okunan QR yok</p>
+      <small>Resme sağ tıkla veya alan seç</small>
+    </div>
+  </section>
+
+  <footer><span data-icon="lock" data-size="12"></span>Çevrimdışı · görüntüler cihazından çıkmaz</footer>
+
+  <div id="dropOverlay" hidden>
+    <div class="drop-box">
+      <span data-icon="upload" data-size="28"></span>
+      <strong>Bırak, okuyalım</strong>
+    </div>
+  </div>
+
+  <div id="snack" class="snack"></div>
+
+  <script src="../lib/icons.js"></script>
   <script src="../lib/jsQR.js"></script>
   <script src="../lib/decode.js"></script>
   <script src="popup.js"></script>

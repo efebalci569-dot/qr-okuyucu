@@ -10,6 +10,10 @@ internal static partial class Native
     public const uint SWP_NOACTIVATE = 0x0010, SWP_SHOWWINDOW = 0x0040;
     public static readonly IntPtr HWND_TOPMOST = new(-1);
     public static readonly IntPtr HWND_MESSAGE = new(-3);
+    public const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20, DWMWA_WINDOW_CORNER_PREFERENCE = 33, DWMWA_BORDER_COLOR = 34;
+
+    [LibraryImport("dwmapi.dll")]
+    public static partial int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
 
     [LibraryImport("user32.dll")]
     public static partial int GetSystemMetrics(int index);
@@ -29,4 +33,8 @@ internal static partial class Native
     [LibraryImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static partial bool SetForegroundWindow(IntPtr hWnd);
+
+    /// <summary>Şu an işlenen mesajın ekran konumu (düşük 16 bit x, yüksek 16 bit y).</summary>
+    [LibraryImport("user32.dll")]
+    public static partial uint GetMessagePos();
 }

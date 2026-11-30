@@ -11,7 +11,7 @@
     <RootNamespace>QrOkuyucu</RootNamespace>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Product>QR Okuyucu</Product>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- WPF uygulaması; DPI manifestte (WinForms sadece tepsi ikonu için) -->
@@ -30,7 +30,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="ZXing.Net" Version="0.16.11" />
+    <ProjectReference Include="../core/QrOkuyucu.Core.csproj" />
   </ItemGroup>
 
 </Project>

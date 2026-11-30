@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
+using QrOkuyucu.Core;
 using QrOkuyucu.Services;
 using QrOkuyucu.Views;
 using WinForms = System.Windows.Forms;
@@ -44,7 +45,9 @@ public partial class App : Application
         _main = new MainWindow();
         SetupTray();
 
-        if (e.Args.Contains("--select")) _ = ScanRegionAsync();   // masaüstü kısayolu vb. için
+        var file = e.Args.FirstOrDefault(a => !a.StartsWith("--") && System.IO.File.Exists(a) && IsImagePath(a));
+        if (file is not null) _ = ScanFileAsync(file);              // "Birlikte aç" / sürükle-exe
+        else if (e.Args.Contains("--select")) _ = ScanRegionAsync(); // masaüstü kısayolu vb. için
         else if (!e.Args.Contains("--tray")) ShowMain();
     }
 
@@ -135,7 +138,7 @@ public partial class App : Application
             var frame = await CaptureWithoutOurWindowAsync();
             var sel = await SelectionOverlay.SelectAsync(frame);
             if (sel.Cancelled) { RestoreMainIfWasVisible(); return; }
-            var target = sel.Rect is { } r ? frame.Crop(r) : frame;
+            var target = sel.Rect is { } r ? frame.Crop(r.X, r.Y, r.Width, r.Height) : frame;
             await DecodeAndShowAsync(target, sel.Rect is null ? "Tüm ekran" : "Seçili alan");
         }
         catch (Exception ex) { ShowError(ex); }
@@ -163,11 +166,11 @@ public partial class App : Application
         {
             Frame? frame = null;
             if (Clipboard.ContainsImage() && Clipboard.GetImage() is { } img)
-                frame = Frame.FromBitmapSource(img);
+                frame = FrameImaging.FromBitmapSource(img);
             else if (Clipboard.ContainsFileDropList())
             {
                 var path = Clipboard.GetFileDropList().Cast<string>().FirstOrDefault(IsImagePath);
-                if (path is not null) frame = Frame.FromFile(path);
+                if (path is not null) frame = FrameImaging.FromFile(path);
             }
 
             if (frame is null)
@@ -186,7 +189,7 @@ public partial class App : Application
     {
         if (_busy) return;
         _busy = true;
-        try { await DecodeAndShowAsync(Frame.FromFile(path), System.IO.Path.GetFileName(path)); }
+        try { await DecodeAndShowAsync(FrameImaging.FromFile(path), System.IO.Path.GetFileName(path)); }
         catch { ShowMain(); _main!.ShowMessage("Bu dosya resim olarak açılamadı."); }
         finally { _busy = false; }
     }

@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace QrOkuyucu.Services;
+namespace QrOkuyucu.Core;
 
 public sealed record Field(string Name, string Value);
 

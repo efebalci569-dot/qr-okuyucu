@@ -1,0 +1,339 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="QrOkuyucu.Linux.MainWindow"
+        Title="QR Okuyucu" Width="540" Height="800" MinWidth="460" MinHeight="600"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Text}"
+        Icon="/Assets/icon256.png" WindowStartupLocation="CenterScreen"
+        DragDrop.AllowDrop="True" FontSize="13">
+
+    <Panel ClipToBounds="True">
+        <!-- Arka plan ışımaları -->
+        <Ellipse Width="560" Height="560" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-260,-280,0,0" IsHitTestVisible="False">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#2E2DD4BF" Offset="0" />
+                    <GradientStop Color="#002DD4BF" Offset="1" />
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+        <Ellipse Width="620" Height="620" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-300,-280" IsHitTestVisible="False">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#246366F1" Offset="0" />
+                    <GradientStop Color="#006366F1" Offset="1" />
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="20,18,20,0">
+
+            <!-- ===== Kahraman kart ===== -->
+            <Border CornerRadius="18" Background="{StaticResource HeroFill}" BorderBrush="{StaticResource HeroBorder}"
+                    BorderThickness="1" Padding="22,20">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+                            <Image Source="/Assets/icon256.png" Width="18" Height="18" />
+                            <TextBlock Text="QR Okuyucu" FontWeight="SemiBold" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />
+                            <Border Background="#1A2DD4BF" CornerRadius="6" Padding="6,1">
+                                <TextBlock Text="v0.2 · Linux" Foreground="{StaticResource AccentText}" FontSize="10.5" FontWeight="SemiBold" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="Ekrandaki QR'ı oku" FontSize="23" FontWeight="Bold" Foreground="{StaticResource TextStrong}" />
+                        <TextBlock Text="Kutu çiz, sonucu anında al. Telefon yok, internet yok." Foreground="{StaticResource Muted}"
+                                   TextWrapping="Wrap" Margin="0,5,12,0" />
+                        <Border CornerRadius="12" BoxShadow="0 8 22 0 #592DD4BF" HorizontalAlignment="Left" Margin="0,18,0,0">
+                            <Button x:Name="BtnRegion" Classes="hero" Click="OnRegion">
+                                <StackPanel Orientation="Horizontal" Spacing="9">
+                                    <Path Classes="icon" Data="{StaticResource Icon.scan}" Stroke="White" StrokeThickness="2" />
+                                    <TextBlock Text="Alan seç" FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Tarama illüstrasyonu -->
+                    <Panel Grid.Column="1" Width="108" Height="108" VerticalAlignment="Center">
+                        <Border CornerRadius="18" Background="#0A1120" BorderBrush="#1E2B45" BorderThickness="1" />
+                        <Canvas Width="108" Height="108" ClipToBounds="True">
+                            <Rectangle Canvas.Left="24" Canvas.Top="24" Width="20" Height="20" RadiusX="4" RadiusY="4" Stroke="#C8D3E6" StrokeThickness="3" />
+                            <Rectangle Canvas.Left="31" Canvas.Top="31" Width="6" Height="6" Fill="#C8D3E6" />
+                            <Rectangle Canvas.Left="64" Canvas.Top="24" Width="20" Height="20" RadiusX="4" RadiusY="4" Stroke="#C8D3E6" StrokeThickness="3" />
+                            <Rectangle Canvas.Left="71" Canvas.Top="31" Width="6" Height="6" Fill="#C8D3E6" />
+                            <Rectangle Canvas.Left="24" Canvas.Top="64" Width="20" Height="20" RadiusX="4" RadiusY="4" Stroke="#C8D3E6" StrokeThickness="3" />
+                            <Rectangle Canvas.Left="31" Canvas.Top="71" Width="6" Height="6" Fill="#C8D3E6" />
+                            <Rectangle Canvas.Left="64" Canvas.Top="64" Width="7" Height="7" RadiusX="1.5" RadiusY="1.5" Fill="#C8D3E6" />
+                            <Rectangle Canvas.Left="77" Canvas.Top="64" Width="7" Height="7" RadiusX="1.5" RadiusY="1.5" Fill="#5A6780" />
+                            <Rectangle Canvas.Left="64" Canvas.Top="77" Width="7" Height="7" RadiusX="1.5" RadiusY="1.5" Fill="#5A6780" />
+                            <Rectangle Canvas.Left="77" Canvas.Top="77" Width="7" Height="7" RadiusX="1.5" RadiusY="1.5" Fill="#C8D3E6" />
+                            <Rectangle Canvas.Left="51" Canvas.Top="24" Width="6" Height="6" RadiusX="1.5" RadiusY="1.5" Fill="#5A6780" />
+                            <Rectangle Canvas.Left="51" Canvas.Top="51" Width="6" Height="6" RadiusX="1.5" RadiusY="1.5" Fill="#C8D3E6" />
+                            <Rectangle Canvas.Left="24" Canvas.Top="51" Width="6" Height="6" RadiusX="1.5" RadiusY="1.5" Fill="#5A6780" />
+                            <Path Stroke="{StaticResource AccentGradient}" StrokeThickness="3" StrokeLineCap="Round"
+                                  Data="M12,28 V18 A6,6 0 0 1 18,12 H28 M80,12 H90 A6,6 0 0 1 96,18 V28 M96,80 V90 A6,6 0 0 1 90,96 H80 M28,96 H18 A6,6 0 0 1 12,90 V80" />
+                            <Panel x:Name="ScanLine" Canvas.Left="14" Canvas.Top="6" Width="80" Height="18">
+                                <Rectangle Height="16" VerticalAlignment="Bottom" Margin="0,0,0,1">
+                                    <Rectangle.Fill>
+                                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                            <GradientStop Color="#002DD4BF" Offset="0" />
+                                            <GradientStop Color="#552DD4BF" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                                <Rectangle Height="2" VerticalAlignment="Bottom" RadiusX="1" RadiusY="1" Fill="#5EEAD4" />
+                            </Panel>
+                        </Canvas>
+                    </Panel>
+                </Grid>
+            </Border>
+
+            <!-- ===== İkincil eylemler ===== -->
+            <UniformGrid Grid.Row="1" Columns="3" Margin="-5,12,-5,0">
+                <Button x:Name="BtnFull" Classes="tile" Margin="5,0" Click="OnFull">
+                    <StackPanel>
+                        <Border Width="34" Height="34" CornerRadius="10" Background="#1A2DD4BF" HorizontalAlignment="Left">
+                            <Path Classes="icon" Data="{StaticResource Icon.monitor}" Stroke="{StaticResource AccentText}" />
+                        </Border>
+                        <TextBlock Text="Tüm ekran" FontWeight="SemiBold" FontSize="13.5" Margin="0,10,0,0" />
+                        <TextBlock Text="qr-okuyucu --full" Foreground="{StaticResource Faint}" FontSize="11.5" Margin="0,2,0,0" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnClipboard" Classes="tile" Margin="5,0" Click="OnClipboard">
+                    <StackPanel>
+                        <Border Width="34" Height="34" CornerRadius="10" Background="#1A818CF8" HorizontalAlignment="Left">
+                            <Path Classes="icon" Data="{StaticResource Icon.clipboard}" Stroke="#A5B4FC" />
+                        </Border>
+                        <TextBlock Text="Panodan" FontWeight="SemiBold" FontSize="13.5" Margin="0,10,0,0" />
+                        <TextBlock Text="Ctrl+V" Foreground="{StaticResource Faint}" FontSize="11.5" Margin="0,2,0,0" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnFile" Classes="tile" Margin="5,0" Click="OnFile">
+                    <StackPanel>
+                        <Border Width="34" Height="34" CornerRadius="10" Background="#1AF472B6" HorizontalAlignment="Left">
+                            <Path Classes="icon" Data="{StaticResource Icon.image}" Stroke="#F9A8D4" />
+                        </Border>
+                        <TextBlock Text="Dosyadan" FontWeight="SemiBold" FontSize="13.5" Margin="0,10,0,0" />
+                        <TextBlock Text="veya sürükle-bırak" Foreground="{StaticResource Faint}" FontSize="11.5" Margin="0,2,0,0" />
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+
+            <!-- ===== Sonuçlar + geçmiş ===== -->
+            <ScrollViewer Grid.Row="2" x:Name="MainScroll" Margin="0,18,-12,0" Padding="0,0,12,0"
+                          HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <StackPanel x:Name="ResultSection" IsVisible="False" Margin="0,0,0,14">
+                        <DockPanel Margin="2,0,0,10">
+                            <Border DockPanel.Dock="Right" Background="{StaticResource SurfaceHi}" CornerRadius="7" Padding="8,2">
+                                <TextBlock x:Name="ResultSource" Foreground="{StaticResource Muted}" FontSize="11" />
+                            </Border>
+                            <TextBlock x:Name="ResultTitle" Classes="section" />
+                        </DockPanel>
+
+                        <Border x:Name="EmptyCard" Classes="card result" Padding="18" IsVisible="False">
+                            <Grid ColumnDefinitions="Auto,*">
+                                <Border Width="40" Height="40" CornerRadius="12" Background="#1FF59E0B" VerticalAlignment="Top">
+                                    <Path Classes="icon" Data="{StaticResource Icon.alert}" Stroke="#FBBF24" />
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                                    <TextBlock x:Name="EmptyTitle" Text="QR kod bulunamadı" FontWeight="SemiBold" FontSize="14" />
+                                    <TextBlock x:Name="EmptyBody" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,4,0,0"
+                                               Text="QR'ın etrafına daha sıkı bir kutu çizmeyi dene. Görüntü çok küçükse yakınlaştırıp tekrar tara." />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <ItemsControl x:Name="Results">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Classes="card result" Padding="16" Margin="0,0,0,10">
+                                        <Border.RenderTransform><TranslateTransform /></Border.RenderTransform>
+                                        <Grid ColumnDefinitions="Auto,*">
+                                            <Border Width="42" Height="42" CornerRadius="12" Background="{Binding AccentSoft}" VerticalAlignment="Top">
+                                                <Path Classes="icon" Data="{Binding Icon}" Stroke="{Binding Accent}" Width="20" Height="20" />
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding Label}" Foreground="{Binding Accent}" FontWeight="Bold" FontSize="12.5" />
+                                                    <TextBlock Text="{Binding FormatSuffix}" Foreground="{StaticResource Faint}" FontSize="12" />
+                                                </StackPanel>
+
+                                                <SelectableTextBlock Text="{Binding Text}" TextWrapping="Wrap" Margin="0,5,0,0" FontSize="14"
+                                                                     Foreground="{StaticResource TextStrong}" MaxHeight="130"
+                                                                     IsVisible="{Binding ShowText}" />
+
+                                                <ItemsControl ItemsSource="{Binding Fields}" Margin="0,6,0,0" IsVisible="{Binding HasFields}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Grid ColumnDefinitions="86,*" Margin="0,2">
+                                                                <TextBlock Text="{Binding Name}" Foreground="{StaticResource Muted}" />
+                                                                <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap"
+                                                                                     Foreground="{StaticResource TextStrong}" FontWeight="SemiBold" />
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+
+                                                <WrapPanel Margin="0,12,0,0">
+                                                    <Button Classes="pill primary" Tag="{Binding OpenUrl}" Click="OnOpen" IsVisible="{Binding HasOpen}">
+                                                        <StackPanel Orientation="Horizontal" Spacing="7">
+                                                            <Path Classes="icon" Data="{StaticResource Icon.open}" Stroke="White" Width="13" Height="13" StrokeThickness="2" />
+                                                            <TextBlock Text="Aç" />
+                                                        </StackPanel>
+                                                    </Button>
+                                                    <Button Classes="pill" Tag="{Binding WifiPassword}" Click="OnCopy" IsVisible="{Binding HasWifiPassword}">
+                                                        <StackPanel Orientation="Horizontal" Spacing="7">
+                                                            <Path Classes="icon" Data="{StaticResource Icon.lock}" Width="13" Height="13" StrokeThickness="2" />
+                                                            <TextBlock Text="Şifreyi kopyala" />
+                                                        </StackPanel>
+                                                    </Button>
+                                                    <Button Classes="pill" Tag="{Binding Text}" Click="OnCopy">
+                                                        <StackPanel Orientation="Horizontal" Spacing="7">
+                                                            <Path Classes="icon" Data="{StaticResource Icon.copy}" Width="13" Height="13" StrokeThickness="2" />
+                                                            <TextBlock Text="Kopyala" />
+                                                        </StackPanel>
+                                                    </Button>
+                                                </WrapPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <!-- Geçmiş -->
+                    <DockPanel Margin="2,0,0,8">
+                        <Button x:Name="BtnClear" DockPanel.Dock="Right" Classes="ghost" Click="OnClearHistory">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Path Classes="icon" Data="{StaticResource Icon.trash}" Width="12" Height="12" StrokeThickness="2"
+                                      Stroke="{Binding $parent[Button].Foreground}" />
+                                <TextBlock Text="Temizle" />
+                            </StackPanel>
+                        </Button>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
+                            <TextBlock Text="SON OKUNANLAR" Classes="section" />
+                            <Border Background="{StaticResource SurfaceHi}" CornerRadius="6" Padding="6,0">
+                                <TextBlock x:Name="HistoryCount" Text="0" Foreground="{StaticResource Muted}" FontSize="11" FontWeight="SemiBold" />
+                            </Border>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <Border x:Name="HistoryEmpty" Classes="card" Padding="20" Background="#0C1322">
+                        <StackPanel HorizontalAlignment="Center">
+                            <Path Classes="icon" Data="{StaticResource Icon.history}" Stroke="{StaticResource Faint}" Width="26" Height="26" />
+                            <TextBlock Text="Henüz okunan QR yok" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" Margin="0,8,0,0" />
+                            <TextBlock Text="Alan seç ile başla" Foreground="{StaticResource Faint}" FontSize="12" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <ItemsControl x:Name="History" Margin="0,0,0,12">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Classes="tile row" Click="OnHistoryClick" Tag="{Binding}" ToolTip.Tip="{Binding Text}">
+                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                        <Border Width="32" Height="32" CornerRadius="9" Background="{Binding AccentSoft}">
+                                            <Path Classes="icon" Data="{Binding Icon}" Stroke="{Binding Accent}" Width="15" Height="15" />
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="11,0,8,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Meta}" Foreground="{StaticResource Faint}" FontSize="11.5" Margin="0,1,0,0" />
+                                        </StackPanel>
+                                        <Button Grid.Column="2" Classes="iconbtn" Tag="{Binding Text}" Click="OnCopyIcon" ToolTip.Tip="Kopyala">
+                                            <Path Classes="icon" Data="{StaticResource Icon.copy}" Stroke="{StaticResource Muted}" Width="14" Height="14" />
+                                        </Button>
+                                    </Grid>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===== Alt çubuk ===== -->
+            <Border Grid.Row="3" BorderBrush="{StaticResource LineSoft}" BorderThickness="0,1,0,0" Padding="2,10,2,12">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="4">
+                        <Button x:Name="BtnShortcut" Classes="ghost" ToolTip.Tip="Klavye kısayolu nasıl atanır?">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Path Classes="icon" Data="{StaticResource Icon.keyboard}" Width="14" Height="14" Stroke="{StaticResource Muted}" />
+                                <TextBlock Text="Kısayol" />
+                            </StackPanel>
+                            <Button.Flyout>
+                                <Flyout Placement="TopEdgeAlignedRight">
+                                    <StackPanel Width="330" Spacing="8">
+                                        <TextBlock Text="Klavye kısayolu ata" FontWeight="SemiBold" FontSize="14" />
+                                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}"
+                                                   Text="Sistem Ayarları → Klavye → Özel kısayollar bölümünde yeni bir kısayol ekle (ör. Super+Shift+Q) ve komut olarak şunu yaz:" />
+                                        <Border Background="#0A1120" CornerRadius="8" Padding="10,8" BorderBrush="{StaticResource Line}" BorderThickness="1">
+                                            <DockPanel>
+                                                <Button DockPanel.Dock="Right" Classes="iconbtn" Click="OnCopyCommand" ToolTip.Tip="Kopyala">
+                                                    <Path Classes="icon" Data="{StaticResource Icon.copy}" Stroke="{StaticResource Muted}" Width="14" Height="14" />
+                                                </Button>
+                                                <TextBlock x:Name="CommandText" Text="qr-okuyucu --select" FontFamily="monospace" Foreground="{StaticResource AccentText}" VerticalAlignment="Center" />
+                                            </DockPanel>
+                                        </Border>
+                                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Faint}" FontSize="12"
+                                                   Text="Uygulama açıksa sonuç aynı pencerede gösterilir; kapalıysa açılır." />
+                                    </StackPanel>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                        <Button x:Name="BtnInstall" Classes="ghost" Click="OnInstall" ToolTip.Tip="Uygulama menüsüne ve ~/.local/bin'e ekle">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Path Classes="icon" Data="{StaticResource Icon.plus}" Width="13" Height="13" Stroke="{StaticResource Muted}" />
+                                <TextBlock Text="Menüye ekle" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <ToggleSwitch x:Name="ChkAutoCopy" OnContent="Otomatik kopyala" OffContent="Otomatik kopyala"
+                                  Foreground="{StaticResource Muted}" IsCheckedChanged="OnSettingChanged" />
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- Bildirim -->
+        <Border x:Name="Snack" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="20,0,20,70"
+                Background="#F2172137" BorderBrush="#2A3A5C" BorderThickness="1" CornerRadius="12" Padding="14,10"
+                BoxShadow="0 8 28 0 #73000000" Opacity="0" IsHitTestVisible="False">
+            <Border.Transitions>
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+                </Transitions>
+            </Border.Transitions>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Panel Width="16" Height="16" VerticalAlignment="Center">
+                    <Path x:Name="SnackSpinner" Data="M8,1.5 A6.5,6.5 0 1 1 1.5,8" Stroke="{StaticResource Accent}" StrokeThickness="2.2"
+                          StrokeLineCap="Round" IsVisible="False">
+                        <Path.Styles>
+                            <Style Selector="Path">
+                                <Style.Animations>
+                                    <Animation Duration="0:0:0.8" IterationCount="INFINITE">
+                                        <KeyFrame Cue="0%"><Setter Property="RotateTransform.Angle" Value="0" /></KeyFrame>
+                                        <KeyFrame Cue="100%"><Setter Property="RotateTransform.Angle" Value="360" /></KeyFrame>
+                                    </Animation>
+                                </Style.Animations>
+                            </Style>
+                        </Path.Styles>
+                        <Path.RenderTransform><RotateTransform /></Path.RenderTransform>
+                    </Path>
+                    <Path x:Name="SnackIcon" Classes="icon" Data="{StaticResource Icon.check}" Stroke="{StaticResource Accent}"
+                          Width="15" Height="15" StrokeThickness="2.2" />
+                </Panel>
+                <TextBlock x:Name="SnackText" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="380" />
+            </StackPanel>
+        </Border>
+
+        <!-- Sürükle-bırak katmanı -->
+        <Panel x:Name="DropOverlay" Background="#E6080C17" IsVisible="False" IsHitTestVisible="False">
+            <Rectangle Margin="18" RadiusX="20" RadiusY="20" Stroke="{StaticResource Accent}" StrokeThickness="2" StrokeDashArray="5,4" />
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="4">
+                <Border Width="64" Height="64" CornerRadius="20" Background="#1A2DD4BF" HorizontalAlignment="Center" Margin="0,0,0,10">
+                    <Path Classes="icon" Data="{StaticResource Icon.image}" Stroke="{StaticResource AccentText}" Width="28" Height="28" />
+                </Border>
+                <TextBlock Text="Bırak, okuyalım" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="PNG, JPG, WEBP, BMP, GIF" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" />
+            </StackPanel>
+        </Panel>
+    </Panel>
+</Window>

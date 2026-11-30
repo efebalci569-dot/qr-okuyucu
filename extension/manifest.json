@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "QR Okuyucu",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Ekrandaki QR kodlarını telefon gerekmeden okur: resme sağ tık, sayfayı tara veya alan seç.",
   "minimum_chrome_version": "116",
   "permissions": ["activeTab", "contextMenus", "scripting", "storage"],

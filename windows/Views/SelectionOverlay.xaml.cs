@@ -4,7 +4,8 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using QrOkuyucu.Services;
-using Frame = QrOkuyucu.Services.Frame;
+using QrOkuyucu.Core;
+using Frame = QrOkuyucu.Core.Frame;
 
 namespace QrOkuyucu.Views;
 
@@ -33,7 +34,13 @@ public partial class SelectionOverlay : Window
             HwndSource.FromHwnd(hwnd)!.AddHook(WndProc);
             PlaceOverVirtualScreen();
         };
-        Loaded += (_, _) => { PlaceOverVirtualScreen(); UpdateDim(null); Activate(); Focus(); };
+        Loaded += (_, _) =>
+        {
+            PlaceOverVirtualScreen(); UpdateDim(null); Activate(); Focus();
+            UpdateGuides(Mouse.GetPosition(Layer));
+            var p = Mouse.GetPosition(Layer);
+            Canvas.SetLeft(Hint, p.X + 20); Canvas.SetTop(Hint, p.Y + 24);
+        };
         SizeChanged += (_, _) => UpdateDim(null);
 
         Layer.MouseLeftButtonDown += OnDown;
@@ -67,24 +74,34 @@ public partial class SelectionOverlay : Window
 
     private void OnDown(object sender, MouseButtonEventArgs e)
     {
-        _start = e.GetPosition(Layer);
+        // WPF'in fare konumu pencere yeni etkinleştiyse eski kalabiliyor; tuşa basıldığı andaki
+        // ekran konumunu doğrudan bu mesajdan al (GetMessagePos: imzalı 16 bit x/y)
+        uint pos = Native.GetMessagePos();
+        _start = Layer.PointFromScreen(new Point((short)(pos & 0xFFFF), (short)(pos >> 16)));
         Layer.CaptureMouse();
         Hint.Visibility = Visibility.Collapsed;
-        SelRect.Visibility = SizeTag.Visibility = Visibility.Visible;
+        SelRect.Visibility = SizeTag.Visibility = Brackets.Visibility = Visibility.Visible;
         UpdateSelection(_start.Value);
     }
 
     private void OnMove(object sender, MouseEventArgs e)
     {
         var p = e.GetPosition(Layer);
+        UpdateGuides(p);
         if (_start is null)
         {
             // İpucu imleci takip etsin (çoklu monitörde hep görünür olsun)
-            Canvas.SetLeft(Hint, p.X + 18);
-            Canvas.SetTop(Hint, p.Y + 22);
+            Canvas.SetLeft(Hint, p.X + 20);
+            Canvas.SetTop(Hint, p.Y + 24);
             return;
         }
         UpdateSelection(p);
+    }
+
+    private void UpdateGuides(Point p)
+    {
+        GuideH.X1 = 0; GuideH.X2 = Layer.ActualWidth; GuideH.Y1 = GuideH.Y2 = Math.Round(p.Y) + 0.5;
+        GuideV.Y1 = 0; GuideV.Y2 = Layer.ActualHeight; GuideV.X1 = GuideV.X2 = Math.Round(p.X) + 0.5;
     }
 
     private void OnUp(object sender, MouseButtonEventArgs e)
@@ -104,11 +121,33 @@ public partial class SelectionOverlay : Window
         Canvas.SetLeft(SelRect, r.X); Canvas.SetTop(SelRect, r.Y);
         SelRect.Width = r.Width; SelRect.Height = r.Height;
         UpdateDim(r);
+        Brackets.Data = BracketGeometry(r);
 
         var a = ToFramePixel(r.TopLeft); var b = ToFramePixel(r.BottomRight);
         SizeText.Text = $"{Math.Abs(b.X - a.X)} × {Math.Abs(b.Y - a.Y)}";
         Canvas.SetLeft(SizeTag, r.X);
-        Canvas.SetTop(SizeTag, Math.Max(0, r.Y - 24));
+        Canvas.SetTop(SizeTag, r.Y >= 30 ? r.Y - 30 : r.Bottom + 8);
+    }
+
+    /// <summary>Seçimin dört köşesinde L biçimli parlak çerçeveler.</summary>
+    private static Geometry BracketGeometry(Rect r)
+    {
+        double len = Math.Clamp(Math.Min(r.Width, r.Height) / 4, 4, 22);
+        var g = new StreamGeometry();
+        using (var c = g.Open())
+        {
+            void L(Point a, Point corner, Point b)
+            {
+                c.BeginFigure(a, false, false);
+                c.PolyLineTo([corner, b], true, true);
+            }
+            L(new(r.Left, r.Top + len), r.TopLeft, new(r.Left + len, r.Top));
+            L(new(r.Right - len, r.Top), r.TopRight, new(r.Right, r.Top + len));
+            L(new(r.Right, r.Bottom - len), r.BottomRight, new(r.Right - len, r.Bottom));
+            L(new(r.Left + len, r.Bottom), r.BottomLeft, new(r.Left, r.Bottom - len));
+        }
+        g.Freeze();
+        return g;
     }
 
     private void UpdateDim(Rect? hole)
